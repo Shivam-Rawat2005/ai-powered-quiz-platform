@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-dark-900 text-white font-sans;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9370db;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-lg;
+}
+
+.glass-dark {
+  @apply bg-dark-800/40 backdrop-blur-md border border-white/10 rounded-lg;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-3 text-white font-semibold rounded-lg transition-all duration-300 transform;
+  background: linear-gradient(to right, rgb(147, 112, 219), rgb(59, 130, 246));
+}
+
+.btn-primary:hover {
+  @apply scale-105;
+  background: linear-gradient(to right, rgb(124, 58, 237), rgb(29, 78, 216));
+}
+
+.btn-secondary {
+  @apply px-6 py-3 font-semibold rounded-lg transition-all duration-300;
+  border: 1px solid rgb(167, 139, 250);
+  color: rgb(196, 181, 253);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(167, 139, 250, 0.1);
+}
+
+/* Card styles */
+.card {
+  @apply glass p-6 rounded-lg shadow-lg transition-all duration-300;
+}
+
+.card:hover {
+  @apply shadow-xl;
+  border-color: rgb(167, 139, 250);
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-lg text-white placeholder-gray-400 transition-all duration-300;
+  background-color: rgba(45, 45, 45, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: rgb(167, 139, 250);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.3);
+}
+
+/* Fix browser autofill background to match dark theme */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px rgba(45, 45, 45, 0.5) inset !important;
+  box-shadow: 0 0 0 1000px rgba(45, 45, 45, 0.5) inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Typewriter effect */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0;
+  }
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 3px solid #a78bfa;
+  white-space: nowrap;
+  animation: typewriter 3.5s steps(40, end), blink 0.75s step-end infinite;
+}
